@@ -1,0 +1,43 @@
+{
+  "name": "vetteddeal",
+  "version": "1.0.0",
+  "description": "Official CLI & MCP client for VettedDeal (Vetted Deal) — deterministic small-business acquisition underwriting, SBA 7(a) SOP 50 10 8.1 DSCR, Canada BDC/VTB, UK, and Australia deal calculator.",
+  "type": "module",
+  "bin": {
+    "vetteddeal": "./bin/vetteddeal.mjs"
+  },
+  "files": [
+    "bin/vetteddeal.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "vetteddeal",
+    "vetted-deal",
+    "small-business-acquisition",
+    "business-valuation",
+    "sba-7a",
+    "sba-loan-calculator",
+    "dscr",
+    "due-diligence",
+    "business-broker",
+    "search-fund",
+    "bdc-loan",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol"
+  ],
+  "homepage": "https://vetteddeal.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oamponsa/vetteddeal-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oamponsa/vetteddeal-mcp/issues"
+  },
+  "author": "VettedDeal Team <support@vetteddeal.com> (https://vetteddeal.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
