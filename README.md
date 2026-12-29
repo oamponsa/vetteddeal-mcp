@@ -17,6 +17,7 @@ When evaluating a small business before signing a Letter of Intent (LOI), generi
 
 ### Core Web Platform Tools (Free Calculator + Pro Exports)
 - **Live Acquisition Underwriting Calculator:** [https://vetteddeal.com](https://vetteddeal.com)
+- **Best Tools to Evaluate a Business Before Buying (2026 Comparison):** [https://vetteddeal.com/best-tools-to-evaluate-a-business-before-buying](https://vetteddeal.com/best-tools-to-evaluate-a-business-before-buying)
 - **How to Buy a Small Business (2026 Guide):** [https://vetteddeal.com/how-to-buy-a-small-business](https://vetteddeal.com/how-to-buy-a-small-business)
 - **Small Business Valuation Calculator:** [https://vetteddeal.com/small-business-valuation-calculator](https://vetteddeal.com/small-business-valuation-calculator)
 - **SBA 7(a) Loan & DSCR Calculator:** [https://vetteddeal.com/sba-7a-loan-calculator](https://vetteddeal.com/sba-7a-loan-calculator)

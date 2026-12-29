@@ -90,11 +90,12 @@ async function runEvaluate(flags) {
     process.exit(1);
   }
 
+  const salaryFlag = flags.salary !== undefined ? flags.salary : flags["manager-salary"];
   const payload = {
     purchasePrice,
     reportedSde,
     regime,
-    ...(flags.salary !== undefined ? { ownerReplacementSalary: parseNum(flags.salary, 85000) } : {}),
+    ...(salaryFlag !== undefined ? { ownerReplacementSalary: parseNum(salaryFlag, 85000) } : {}),
     ...(flags.equity !== undefined ? { buyerEquityPct: parseNum(flags.equity, 10) } : {}),
     ...(flags.standby !== undefined ? { sellerStandbyNotePct: parseNum(flags.standby, 0) } : {}),
     ...(flags.active !== undefined ? { sellerActiveNotePct: parseNum(flags.active, 0) } : {}),
