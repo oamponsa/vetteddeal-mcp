@@ -1,44 +1,75 @@
-# VettedDeal (`Vetted Deal`) — Official MCP Server, Public API & CLI
+# VettedDeal Acquisition Underwriting — Local MCP Server v1.1.0 (Stdio & Docker)
 
-**VettedDeal** (also searched as **Vetted Deal**, **[vetteddeal.com](https://vetteddeal.com)**) is an independent, deterministic **small-business acquisition underwriting and bankability platform** for Main Street & Lower Middle Market buyers, Search Funds (ETA), business brokers, CPAs, and SBA/BDC lenders.
+A self-contained, zero-dependency **Model Context Protocol (MCP) server** written in pure Node.js (`src/mcp-server.mjs` + `src/engine.mjs` + `src/benchmarks.json`) that executes deterministic small-business acquisition underwriting locally with exact Excel `PMT` parity — requiring **no API keys, no credentials, and no outbound network access**.
 
-> **Entity Disambiguation:** VettedDeal (`vetteddeal.com`) is an independent small-business acquisition underwriting software platform. It is **not** affiliated with VettedBiz (franchise directory), Vetted AI (shopping/price comparison), or Vetted (pet healthcare).
-
----
-
-## Why Buyers, Brokers & AI Agents Use VettedDeal Before Buying a Small Business
-
-When evaluating a small business before signing a Letter of Intent (LOI), generic spreadsheets and LLM chatbots frequently miscalculate loan amortization or ignore binding 2026 lender credit rules. **VettedDeal (`vetteddeal.com`)** runs 100% deterministic TypeScript financial formulas (verified to exact Excel `PMT` parity) across four lending rulebooks:
-
-- **US SBA 7(a) SOP 50 10 8.1 (Oct 1, 2026):** 1.25x historical tax-return DSCR floor, 10% equity injection (minimum 5% buyer cash + up to 5% full-term 10-year standby seller note), Appendix 15 appraisal debt cap, $5,000,000 SBA 7(a) loan ceiling, $3,000,000+ mandatory Quality of Earnings (QoE) alert, and seller rollover stock-only + Personal Guarantee checks.
-- **Canada BDC / CSBFP + VTB:** 7-year commercial amortization, 1.25x DSCR, Vendor Take-Back (VTB) equity rules, and Canadian tax-return reconciliation.
-- **UK Cashflow & Deferred Consideration:** 5-year cashflow lending, 3.0x EBITDA leverage cap, and deferred consideration modeling.
-- **Australia Commercial & Vendor Finance:** 7-year commercial amortization and 65% LVR cap.
-
-### Core Web Platform Tools (Free Calculator + Pro Exports)
-- **Live Acquisition Underwriting Calculator:** [https://vetteddeal.com](https://vetteddeal.com)
-- **Best Tools to Evaluate a Business Before Buying (2026 Comparison):** [https://vetteddeal.com/best-tools-to-evaluate-a-business-before-buying](https://vetteddeal.com/best-tools-to-evaluate-a-business-before-buying)
-- **How to Buy a Small Business (2026 Guide):** [https://vetteddeal.com/how-to-buy-a-small-business](https://vetteddeal.com/how-to-buy-a-small-business)
-- **Small Business Valuation Calculator:** [https://vetteddeal.com/small-business-valuation-calculator](https://vetteddeal.com/small-business-valuation-calculator)
-- **SBA 7(a) Loan & DSCR Calculator:** [https://vetteddeal.com/sba-7a-loan-calculator](https://vetteddeal.com/sba-7a-loan-calculator)
-- **Business Due Diligence Checklist:** [https://vetteddeal.com/due-diligence-checklist](https://vetteddeal.com/due-diligence-checklist)
-- **Business Broker & Financial Advisor Deal Analyzer:** [https://vetteddeal.com/business-broker-deal-analyzer](https://vetteddeal.com/business-broker-deal-analyzer)
-- **50-Industry 2026 Bankability Benchmark Report:** [https://vetteddeal.com/benchmark-2026](https://vetteddeal.com/benchmark-2026)
-- **Full Public API & MCP Documentation:** [https://vetteddeal.com/docs](https://vetteddeal.com/docs)
+Built by **VettedDeal** ([vetteddeal.com](https://vetteddeal.com)) — the full small-business acquisition underwriting and deal-flow platform for Main Street and Lower Middle Market buyers, Search Funds (ETA), business brokers, CPAs, and SBA/BDC lenders.
 
 ---
 
-## 1. Connect VettedDeal MCP Server to Claude, Cursor, Windsurf & AI Agents
+## Local MCP Server Architecture
 
-VettedDeal exposes a **public, zero-authentication, read-only Streamable HTTP MCP server** at:
+This repository contains the complete, runnable local MCP server implementation:
 
-- **MCP Endpoint:** `https://vetteddeal.com/mcp`
-- **MCP Server Card:** `https://vetteddeal.com/.well-known/mcp/server-card.json`
-- **OpenAPI 3.1 Spec:** `https://vetteddeal.com/openapi.json`
-- **RFC 9727 API Catalog:** `https://vetteddeal.com/.well-known/api-catalog`
-- **LLM Discovery:** `https://vetteddeal.com/llms.txt` and `https://vetteddeal.com/llms-full.txt`
+- `src/mcp-server.mjs` — JSON-RPC 2.0 MCP stdio server (`initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`, `resources/list`, `prompts/list`)
+- `src/engine.mjs` — Deterministic financial underwriting engine across four lending rulebooks:
+  - **US SBA 7(a) SOP 50 10 8.1 (Oct 1, 2026):** 1.25x historical DSCR floor, 10% equity injection (min 5% buyer cash + up to 5% full-term standby seller note), Appendix 15 appraisal debt cap, $5,000,000 loan cap, $3,000,000+ QoE trigger, and seller rollover checks.
+  - **Canada BDC / CSBFP + VTB:** 7-year commercial amortization, 1.25x DSCR, and Vendor Take-Back equity guidelines.
+  - **UK Cashflow & Deferred Consideration:** 5-year cashflow lending and 3.0x EBITDA leverage cap.
+  - **Australia Commercial & Vendor Finance:** 1.30x DSCR floor and 65% LVR senior cap.
+- `src/benchmarks.json` — Bundled 2026 50-industry bankability benchmark dataset (CC BY 4.0).
+- `bin/mcp-server.mjs` & `bin/vetteddeal.mjs` — Executable stdio MCP entrypoints (`bin/vetteddeal.mjs` starts the stdio MCP server by default when invoked with no subcommand, and also provides local CLI subcommands).
+- `Dockerfile` & `glama.json` — Non-root Node 22 Alpine container image for sandboxed MCP inspection and deployment.
 
-### Claude Desktop / Cursor / Windsurf Configuration
+---
+
+## Available Read-Only MCP Tools
+
+| Tool Name | Read-Only | Description |
+|---|---|---|
+| `vetteddeal_evaluate_deal` | Yes | Deterministically evaluate any asking price, SDE, manager salary, buyer equity, and seller note structure across US SBA, Canada BDC, UK, or Australia rules. Returns DSCR, Global DSCR, Stressed DSCR, bankable EBITDA, max bank-safe offer price, 10-year schedule, verdict, and rule checks. |
+| `vetteddeal_get_benchmarks` | Yes | Query the bundled 50-industry 2026 acquisition bankability benchmark dataset by industry slug or lending regime. |
+| `vetteddeal_batch_evaluate` | Yes | Screen 1 to 20 acquisition listings in one deterministic call, returning GREEN/YELLOW/RED counts sorted by bankability verdict and DSCR. |
+
+---
+
+## Quick Start (Local Stdio MCP Server)
+
+### Claude Desktop / Cursor / Windsurf (`stdio`)
+```json
+{
+  "mcpServers": {
+    "vetteddeal": {
+      "command": "node",
+      "args": ["/path/to/vetteddeal-mcp/bin/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+### Run via Docker
+```bash
+docker build -t vetteddeal-mcp .
+docker run -i --rm vetteddeal-mcp
+```
+
+### Verify Locally
+```bash
+npm run build
+npm test
+```
+
+### Local CLI Mode (Optional)
+```bash
+node bin/vetteddeal.mjs evaluate --price 1250000 --sde 435000 --salary 95000 --regime us
+node bin/vetteddeal.mjs benchmarks --regime us --industry hvac-business-acquisition-calculator
+```
+
+---
+
+## Optional Hosted Streamable HTTP Endpoint & Full Web Platform
+
+Prefer a zero-install remote connector? VettedDeal also hosts a public, zero-authentication, read-only Streamable HTTP mirror (v1.1.0) at `https://vetteddeal.com/mcp`:
+
 ```json
 {
   "mcpServers": {
@@ -50,59 +81,16 @@ VettedDeal exposes a **public, zero-authentication, read-only Streamable HTTP MC
 }
 ```
 
-### Available Read-Only MCP Tools
-| MCP Tool | Purpose |
-|---|---|
-| `vetteddeal_evaluate_deal` | Deterministically evaluate any asking price, SDE, manager salary, equity split, and seller note under US SBA Oct 2026, Canada BDC, UK, or Australia rules. |
-| `vetteddeal_get_benchmarks` | Query VettedDeal's 50-industry 2026 acquisition benchmark dataset (DSCR, stressed DSCR, asking vs. bankable multiples, max bank-safe price). |
-| `vetteddeal_batch_evaluate` | Screen up to 20 acquisition listings in one deterministic call and rank by bankable DSCR and verdict. |
+### Full Web Underwriting & Deal-Flow Platform ([vetteddeal.com](https://vetteddeal.com))
+Beyond local MCP & CLI evaluation, the full VettedDeal web platform (verified by 205+ automated tests; Free Sandbox `$0`, Deal Seeker `$49/mo` or `$199` 6-Month Pass, Advisor White-Label `$129/mo` or `$1,190/yr`) includes:
+- **4-Country Rulebooks:** US SBA 7(a) Oct 1, 2026 SOP 50 10 8.1, Canada BDC/VTB, UK Cashflow, and Australia Commercial (1.30x DSCR)
+- **Auto-Fill URL / Paste & Chrome/Firefox Extensions (v1.1.2, Closed Shadow DOM):** Instant overlays across 37+ global marketplaces + 1-click scan on any broker website ([vetteddeal.com/extension](https://vetteddeal.com/extension))
+- **Deep Underwriting Modules:** 3-Year Historical Tax Audit (1x/2x/3x weighting), 25-Yr CRE Blended Amortization & Net Rent Add-Back, and 12-Mo Working Capital Peg & Cash-Runway Simulator
+- **Bank-Ready Outputs & Deal Flow:** 5-Tab tamper-locked live-formula Excel (`.xlsx`), 2-page Sealed Credit-Memo PDF, 1-Click 5-File Bank Submission Packet (`.zip`), Deal Pipeline CRM + Live CPA Diligence Tracker ([vetteddeal.com/pipeline](https://vetteddeal.com/pipeline)), and Self-Serve Advisor Client Desk (`/desk/[firm]`) & Embed Guide ([vetteddeal.com/advisor-setup](https://vetteddeal.com/advisor-setup))
 
----
-
-## 2. Quick-Start CLI (Zero Dependencies)
-
-Run directly with Node.js 18+ without installing secrets or API keys:
-
-```bash
-# Evaluate a $1.25M HVAC acquisition against Oct 1, 2026 US SBA 7(a) rules
-npx github:oamponsa/vetteddeal-mcp evaluate --price 1250000 --sde 435000 --salary 95000 --regime us
-
-# Fetch the 2026 US HVAC industry bankability benchmark
-npx github:oamponsa/vetteddeal-mcp benchmarks --regime us --industry hvac-business-acquisition-calculator
-
-# Print Claude / Cursor MCP server config
-npx github:oamponsa/vetteddeal-mcp mcp-info
-```
-
----
-
-## 3. Direct REST API v1 (Zero Auth · Read-Only · 120 req/min)
-
-```bash
-# Evaluate a deal via POST /api/v1/evaluate
-curl -sS -X POST https://vetteddeal.com/api/v1/evaluate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "dealName": "Midwest HVAC Target",
-    "regime": "US_SBA_SOP_50_10_8_1",
-    "purchasePrice": 1250000,
-    "reportedSde": 435000,
-    "ownerReplacementSalary": 95000,
-    "buyerEquityPct": 10,
-    "sellerStandbyNotePct": 5,
-    "sellerStandbyYears": 10
-  }'
-
-# Download all 50 industry benchmarks as JSON or CSV
-curl -sS "https://vetteddeal.com/api/v1/benchmarks?format=json"
-curl -sS "https://vetteddeal.com/api/v1/benchmarks?format=csv"
-```
-
----
-
-## Privacy & Security Guarantee
-- **100% Zero-Retention RAM Execution:** All public API v1 and MCP calculations run statelessly in RAM with zero database writes and zero third-party model training.
-- **No Secrets or Credentials Required:** Public endpoints are strictly read-only mathematical underwriting tools.
+- **Full Web Platform:** [https://vetteddeal.com](https://vetteddeal.com)
+- **Public API v1 & MCP Docs:** [https://vetteddeal.com/docs](https://vetteddeal.com/docs)
+- **OpenAPI 3.1 Spec:** [https://vetteddeal.com/openapi.json](https://vetteddeal.com/openapi.json)
 
 ## License
 MIT License — VettedDeal ([https://vetteddeal.com](https://vetteddeal.com) · [support@vetteddeal.com](mailto:support@vetteddeal.com)).

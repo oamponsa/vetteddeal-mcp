@@ -1,13 +1,27 @@
 {
   "name": "vetteddeal",
-  "version": "1.0.0",
-  "description": "Official CLI & MCP client for VettedDeal (Vetted Deal) — deterministic small-business acquisition underwriting, SBA 7(a) SOP 50 10 8.1 DSCR, Canada BDC/VTB, UK, and Australia deal calculator.",
+  "version": "1.1.0",
+  "description": "Self-contained local stdio/Docker Model Context Protocol (MCP) server and CLI for VettedDeal — deterministic small-business acquisition underwriting platform covering US SBA 7(a) SOP 50 10 8.1 DSCR, Canada BDC/VTB, UK Cashflow, and Australia 1.30x Commercial rules.",
   "type": "module",
+  "main": "./src/mcp-server.mjs",
+  "scripts": {
+    "build": "node --check src/engine.mjs && node --check src/mcp-server.mjs && node --check bin/mcp-server.mjs && node --check bin/vetteddeal.mjs",
+    "start": "node ./bin/mcp-server.mjs",
+    "test": "node --test test/mcp-server.test.mjs"
+  },
   "bin": {
+    "vetteddeal-mcp": "./bin/mcp-server.mjs",
     "vetteddeal": "./bin/vetteddeal.mjs"
   },
   "files": [
+    "src/engine.mjs",
+    "src/mcp-server.mjs",
+    "src/benchmarks.json",
+    "bin/mcp-server.mjs",
     "bin/vetteddeal.mjs",
+    "glama.json",
+    "server.json",
+    "Dockerfile",
     "README.md",
     "LICENSE"
   ],
