@@ -768,7 +768,7 @@ export function evaluateDeal(rawInput) {
       : 0;
   const multipleVerdict =
     bankableMultiple <= 0 || bankableMultiple > 4.5
-      ? "OVERPRICED"
+      ? "ABOVE_CEILING"
       : bankableMultiple > 3.5
         ? "STRETCHED"
         : "FAIR";

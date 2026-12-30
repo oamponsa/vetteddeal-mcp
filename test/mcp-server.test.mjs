@@ -158,6 +158,7 @@ test("1. Full MCP handshake, optional capability probes, and all 3 tools run off
   assert.equal(batchOut.totalEvaluated, 2);
   assert.equal(batchOut.summary.green, 1);
   assert.equal(batchOut.summary.red, 1);
+  assert.equal(batchOut.results[1].evaluation.multipleVerdict, "ABOVE_CEILING");
 });
 
 test("2. Evaluates all 4 lending rulebooks (US SBA, Canada BDC, UK Cashflow, Australia Commercial)", async () => {
