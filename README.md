@@ -1,8 +1,19 @@
 # VettedDeal Acquisition Underwriting — Local MCP Server v1.1.0 (Stdio & Docker)
 
+[![VettedDeal MCP server](https://glama.ai/mcp/servers/oamponsa/vetteddeal-mcp/badges/score.svg)](https://glama.ai/mcp/servers/oamponsa/vetteddeal-mcp)
+
 A self-contained, zero-dependency **Model Context Protocol (MCP) server** written in pure Node.js (`src/mcp-server.mjs` + `src/engine.mjs` + `src/benchmarks.json`) that executes deterministic small-business acquisition underwriting locally with exact Excel `PMT` parity — requiring **no API keys, no credentials, and no outbound network access**.
 
 Built by **VettedDeal** ([vetteddeal.com](https://vetteddeal.com)) — the full small-business acquisition underwriting and deal-flow platform for Main Street and Lower Middle Market buyers, Search Funds (ETA), business brokers, CPAs, and SBA/BDC lenders.
+
+---
+
+## Try Online on Glama
+
+Before installing locally, you can view the [VettedDeal MCP server listing on Glama](https://glama.ai/mcp/servers/oamponsa/vetteddeal-mcp) to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
